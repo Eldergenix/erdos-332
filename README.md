@@ -142,9 +142,12 @@ All eleven compared statements are proved directly in Lean from Mathlib.
 ## Reproducing the paper
 
 The [mechanically checked proof revision](https://github.com/Eldergenix/erdos-332/tree/1c8a3ac7c1c831868746642081482ea42ea705c2)
-contains the eleven claims described in Section 9. The paper and experiments
-were added afterwards. The additional bounded-width counterexample, the
-density limit and the experiments are separate from the compared statements.
+contains the eleven claims described in Section 9. The [supplementary Lean proof](Profiles.lean),
+paper and experiments were added afterwards. The supplement proves that
+a prescribed sequence of widths detects bounded gaps for every set if and
+only if it is unbounded. Its theorem `Erdos332.Profiles.profile_iff` is
+locally checked, separate from the eleven compared statements. The density
+limit follows on paper from the formal finite bounds.
 
 Run the following from the repository root with Python 3.10 or later.
 The first command requires only the standard library. The second compares
@@ -172,6 +175,7 @@ With the pinned Lean toolchain and Mathlib cache available, run
 
 ```sh
 lake build Challenge Solution
+lake env lean Profiles.lean
 ```
 
 [Challenge.lean](Challenge.lean) intentionally omits the eleven proofs for

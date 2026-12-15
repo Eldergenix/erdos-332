@@ -157,8 +157,8 @@ gives the desired packing. The argument also covers finite and empty $A$.
 \head{Why the widths matter}\label{sec:widths}
 
 We now show that unboundedness of the prescribed widths is essential
-for a test that applies to all $A$. This observation supplements the Lean
-statements.
+for a test that applies to all $A$. The profile classification is checked separately
+in \code{Profiles.lean}.
 
 \subsection*{A single bounded profile cannot test syndeticity}
 Fix $C\ge0$ and take $q=2C+2$. Put
@@ -525,14 +525,19 @@ The proof here uses the leaves of the trees, which also proves the
 selected-point formulation. The implication for arbitrary unbounded
 widths in Theorem~\ref{thm:pack} follows by the displayed choice of
 $j$. The checked reverse implication uses $i=K$, $j=K+1$ for identity
-widths. Section~\ref{sec:widths}, the density limit, and the finite
-experiments are paper arguments or computations.
+widths. The additional \code{Profiles.lean} proves the classification
+for all width sequences, using a pairing function to repeat each
+distance. Its theorem \code{profile\_iff} passed local Lean with the same
+three axioms and lies outside the eleven compared statements.
+The density limit and the finite experiments are separate deductions
+or computations.
 
 \subsection*{Reproduction}
 In the public repository~\cite{code}, run the following at its paper
 revision with the pinned toolchain and Mathlib cache available.
 \begin{verbatim}
 lake build Challenge Solution
+lake env lean Profiles.lean
 python3 experiments/check.py > /tmp/erdos332-results.json
 diff -u experiments/results.json /tmp/erdos332-results.json
 \end{verbatim}
