@@ -1,0 +1,717 @@
+{
+  "exhaustive": {
+    "bound": 9,
+    "by_minimum_k": {
+      "1": {
+        "equal": 2306,
+        "pairs": 2307
+      },
+      "2": {
+        "equal": 17322,
+        "pairs": 56027
+      },
+      "3": {
+        "equal": 7160,
+        "pairs": 83685
+      },
+      "4": {
+        "equal": 2256,
+        "pairs": 59548
+      },
+      "5": {
+        "equal": 634,
+        "pairs": 33648
+      },
+      "6": {
+        "equal": 170,
+        "pairs": 15784
+      },
+      "7": {
+        "equal": 47,
+        "pairs": 7065
+      },
+      "8": {
+        "equal": 13,
+        "pairs": 3057
+      },
+      "9": {
+        "equal": 3,
+        "pairs": 1023
+      }
+    },
+    "controls": [
+      {
+        "differences": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "min_allowances": [
+          1,
+          1
+        ],
+        "x": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "y": [
+          0
+        ]
+      },
+      {
+        "differences": [
+          -2,
+          0,
+          2
+        ],
+        "min_allowances": [
+          2,
+          2
+        ],
+        "x": [
+          0,
+          2
+        ],
+        "y": [
+          0,
+          2
+        ]
+      }
+    ],
+    "ordered_pairs": 262144,
+    "sets": 512
+  },
+  "rows": {
+    "linear": [
+      {
+        "differences": 1,
+        "max_counts": [
+          1
+        ],
+        "max_jump": 0,
+        "n": 0,
+        "next_E": 1,
+        "points": 1,
+        "width": 0
+      },
+      {
+        "differences": 3,
+        "max_counts": [
+          1,
+          2
+        ],
+        "max_jump": 1,
+        "n": 1,
+        "next_E": 2,
+        "points": 2,
+        "width": 1
+      },
+      {
+        "differences": 9,
+        "max_counts": [
+          1,
+          2,
+          4
+        ],
+        "max_jump": 2,
+        "n": 2,
+        "next_E": 6,
+        "points": 4,
+        "width": 5
+      },
+      {
+        "differences": 27,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "max_jump": 6,
+        "n": 3,
+        "next_E": 22,
+        "points": 8,
+        "width": 21
+      },
+      {
+        "differences": 81,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "max_jump": 22,
+        "n": 4,
+        "next_E": 86,
+        "points": 16,
+        "width": 85
+      },
+      {
+        "differences": 243,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "max_jump": 86,
+        "n": 5,
+        "next_E": 342,
+        "points": 32,
+        "width": 341
+      },
+      {
+        "differences": 729,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "max_jump": 342,
+        "n": 6,
+        "next_E": 1366,
+        "points": 64,
+        "width": 1365
+      },
+      {
+        "differences": 2187,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "max_jump": 1366,
+        "n": 7,
+        "next_E": 5462,
+        "points": 128,
+        "width": 5461
+      },
+      {
+        "differences": 6561,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "max_jump": 5462,
+        "n": 8,
+        "next_E": 21846,
+        "points": 256,
+        "width": 21845
+      },
+      {
+        "differences": 19683,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "max_jump": 21846,
+        "n": 9,
+        "next_E": 87382,
+        "points": 512,
+        "width": 87381
+      }
+    ],
+    "log": [
+      {
+        "differences": 1,
+        "max_counts": [
+          1
+        ],
+        "max_jump": 0,
+        "n": 0,
+        "next_E": 1,
+        "points": 1,
+        "width": 0
+      },
+      {
+        "differences": 3,
+        "max_counts": [
+          1,
+          2
+        ],
+        "max_jump": 1,
+        "n": 1,
+        "next_E": 2,
+        "points": 2,
+        "width": 1
+      },
+      {
+        "differences": 9,
+        "max_counts": [
+          1,
+          2,
+          4
+        ],
+        "max_jump": 2,
+        "n": 2,
+        "next_E": 3,
+        "points": 4,
+        "width": 5
+      },
+      {
+        "differences": 27,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "max_jump": 3,
+        "n": 3,
+        "next_E": 5,
+        "points": 8,
+        "width": 18
+      },
+      {
+        "differences": 81,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "max_jump": 5,
+        "n": 4,
+        "next_E": 6,
+        "points": 16,
+        "width": 59
+      },
+      {
+        "differences": 243,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "max_jump": 6,
+        "n": 5,
+        "next_E": 8,
+        "points": 32,
+        "width": 183
+      },
+      {
+        "differences": 729,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "max_jump": 8,
+        "n": 6,
+        "next_E": 10,
+        "points": 64,
+        "width": 557
+      },
+      {
+        "differences": 2187,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "max_jump": 10,
+        "n": 7,
+        "next_E": 11,
+        "points": 128,
+        "width": 1681
+      },
+      {
+        "differences": 6561,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "max_jump": 11,
+        "n": 8,
+        "next_E": 13,
+        "points": 256,
+        "width": 5054
+      },
+      {
+        "differences": 19683,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "max_jump": 13,
+        "n": 9,
+        "next_E": 14,
+        "points": 512,
+        "width": 15175
+      }
+    ],
+    "three": [
+      {
+        "differences": 1,
+        "max_counts": [
+          1
+        ],
+        "max_jump": 0,
+        "n": 0,
+        "next_E": 3,
+        "points": 1,
+        "width": 0
+      },
+      {
+        "differences": 3,
+        "max_counts": [
+          1,
+          2
+        ],
+        "max_jump": 3,
+        "n": 1,
+        "next_E": 3,
+        "points": 2,
+        "width": 3
+      },
+      {
+        "differences": 9,
+        "max_counts": [
+          1,
+          2,
+          4
+        ],
+        "max_jump": 3,
+        "n": 2,
+        "next_E": 3,
+        "points": 4,
+        "width": 12
+      },
+      {
+        "differences": 27,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "max_jump": 3,
+        "n": 3,
+        "next_E": 3,
+        "points": 8,
+        "width": 39
+      },
+      {
+        "differences": 81,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "max_jump": 3,
+        "n": 4,
+        "next_E": 3,
+        "points": 16,
+        "width": 120
+      },
+      {
+        "differences": 243,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "max_jump": 3,
+        "n": 5,
+        "next_E": 3,
+        "points": 32,
+        "width": 363
+      },
+      {
+        "differences": 729,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "max_jump": 3,
+        "n": 6,
+        "next_E": 3,
+        "points": 64,
+        "width": 1092
+      },
+      {
+        "differences": 2187,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "max_jump": 3,
+        "n": 7,
+        "next_E": 3,
+        "points": 128,
+        "width": 3279
+      },
+      {
+        "differences": 6561,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "max_jump": 3,
+        "n": 8,
+        "next_E": 3,
+        "points": 256,
+        "width": 9840
+      },
+      {
+        "differences": 19683,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "max_jump": 3,
+        "n": 9,
+        "next_E": 3,
+        "points": 512,
+        "width": 29523
+      }
+    ],
+    "unit": [
+      {
+        "differences": 1,
+        "max_counts": [
+          1
+        ],
+        "max_jump": 0,
+        "n": 0,
+        "next_E": 1,
+        "points": 1,
+        "width": 0
+      },
+      {
+        "differences": 3,
+        "max_counts": [
+          1,
+          2
+        ],
+        "max_jump": 1,
+        "n": 1,
+        "next_E": 1,
+        "points": 2,
+        "width": 1
+      },
+      {
+        "differences": 9,
+        "max_counts": [
+          1,
+          2,
+          4
+        ],
+        "max_jump": 1,
+        "n": 2,
+        "next_E": 1,
+        "points": 4,
+        "width": 4
+      },
+      {
+        "differences": 27,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "max_jump": 1,
+        "n": 3,
+        "next_E": 1,
+        "points": 8,
+        "width": 13
+      },
+      {
+        "differences": 81,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "max_jump": 1,
+        "n": 4,
+        "next_E": 1,
+        "points": 16,
+        "width": 40
+      },
+      {
+        "differences": 243,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "max_jump": 1,
+        "n": 5,
+        "next_E": 1,
+        "points": 32,
+        "width": 121
+      },
+      {
+        "differences": 729,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "max_jump": 1,
+        "n": 6,
+        "next_E": 1,
+        "points": 64,
+        "width": 364
+      },
+      {
+        "differences": 2187,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "max_jump": 1,
+        "n": 7,
+        "next_E": 1,
+        "points": 128,
+        "width": 1093
+      },
+      {
+        "differences": 6561,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "max_jump": 1,
+        "n": 8,
+        "next_E": 1,
+        "points": 256,
+        "width": 3280
+      },
+      {
+        "differences": 19683,
+        "max_counts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "max_jump": 1,
+        "n": 9,
+        "next_E": 1,
+        "points": 512,
+        "width": 9841
+      }
+    ]
+  }
+}

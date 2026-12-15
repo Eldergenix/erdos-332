@@ -4,6 +4,12 @@
 
 OpenAI Codex (GPT-6) developed the arguments and the Lean 4 proofs.
 
+[Read the preprint](paper/recurring-differences.pdf) ·
+[LaTeX source](paper/main.tex) ·
+[Lean proof](Solution.lean) ·
+[Experiment results](experiments/results.json) ·
+[Palomar verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49672918649)
+
 For a set A of natural numbers, write D(A) for the integers d having infinitely
 many ordered representations d = a − b with a,b in A. [Erdős problem 332](https://www.erdosproblems.com/332)
 asks for sufficient conditions on A for D(A) to meet every interval of some
@@ -132,6 +138,33 @@ only finitely often, although D(A) has bounded gaps. This illustrative
 example is informal. The split argument is related in spirit to
 the Newhouse gap lemma as discussed by [Han Yu, §3.3](https://doi.org/10.1017/etds.2022.2).
 All eleven compared statements are proved directly in Lean from Mathlib.
+
+## Reproducing the paper
+
+The [mechanically checked proof revision](https://github.com/Eldergenix/erdos-332/tree/1c8a3ac7c1c831868746642081482ea42ea705c2)
+contains the eleven claims described in Section 9. The paper and experiments
+were added afterwards. The additional bounded-width counterexample, the
+density limit and the experiments are separate from the compared statements.
+
+Run the following from the repository root with Python 3.10 or later.
+The first command requires only the standard library. The second compares
+the full integer output with the recorded results.
+
+```sh
+python3 experiments/check.py > /tmp/erdos332-results.json
+diff -u experiments/results.json /tmp/erdos332-results.json
+```
+
+The tests exhaust all 262,144 ordered pairs of normalized sets of span at
+most nine. The largest jump reached the bound in 29,911 cases and exceeded
+it in none. Two controls remove hypotheses. Four recursively constructed
+families are also checked through stage nine.
+
+The figure is included in [paper](paper) and can be regenerated with
+`python3 experiments/diagram.py` using ReportLab 4.4.10. Compile with
+`cd paper && tectonic main.tex` or run pdfLaTeX twice on `main.tex`.
+The LaTeX source and `rows.pdf` together form the submission source.
+The resulting paper is a preprint. No arXiv identifier is claimed.
 
 ## Checking the proof
 

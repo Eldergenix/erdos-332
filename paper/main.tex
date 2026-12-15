@@ -1,0 +1,593 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=1.04in,top=1.02in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{accent}{HTML}{12647A}
+\usepackage[colorlinks=true,allcolors=accent,pdfauthor={Stefan Creadore},
+ pdftitle={Packing translated tails and sharp bounds for recurring differences}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Recurring differences}
+\fancyhead[R]{\small\scshape Stefan Creadore}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\DA}{D(A)}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\pk}{\operatorname{peak}}
+\newcommand{\win}{\mathcal W}
+\newcommand{\tail}{\mathcal T}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\src}{https://github.com/Eldergenix/erdos-332}
+\newcommand{\pin}{1c8a3ac7c1c831868746642081482ea42ea705c2}
+\newcommand{\hashlink}{\href{\src/tree/\pin}{\texttt{1c8a3ac}}}
+\newcommand{\head}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{accent}\sffamily\bfseries NUMBER THEORY \quad / \quad PREPRINT \quad / \quad 15 DECEMBER 2026}\\[13pt]
+{\LARGE\bfseries\color{ink} Packing translated tails and sharp bounds\\[4pt]
+for recurring differences}\\[11pt]
+{\large Stefan Creadore}\\[5pt]
+{\small\itshape A contribution to Erd\H{o}s problem 332}
+\end{center}
+\begin{abstract}
+For $A\subseteq\N$, let $D(A)$ be the set of integers with infinitely
+many representations as a difference of elements of $A$. We characterize
+bounded gaps in $D(A)$ by intersections of translates of tails of $A$
+thickened by finite integer intervals. Failure of bounded gaps permits
+a disjoint packing with any prescribed sequence of widths. We also give
+a test on finite subsets of $A$. In a recursive split at a largest jump,
+let $s$ be the smaller child span. If each jump is at most $s+K$ and
+arbitrarily wide such blocks occur beyond every cutoff, every $K$
+consecutive integers meet $D(A)$. This bound is optimal. For every
+positive nondecreasing allowance $E(s)$ we construct a set of zero upper
+Banach density whose admissible window lengths are exactly the positive
+integer upper bounds for $E$. The main results and the uniform finite
+sparsity bound are verified in Lean~4.
+\end{abstract}
+
+\head{The question and the two tests}
+We use $\N=\{0,1,\ldots\}$. All intervals in the proofs contain integers.
+For $A\subseteq\N$ define
+\[
+ \DA=\{d\in\Z:\ \#\{(a,b)\in A^2:a-b=d\}=\infty\}.
+\]
+A positive integer $K$ \emph{works} if
+$\win_K(z)=[z,z+K)$ meets $\DA$ for every $z\in\Z$.
+A set with some such $K$ is called syndetic. Erd\H{o}s problem 332
+asks for sufficient conditions on $A$ for this property~\cite{bloom,fc}.
+
+The thesis of this paper is that two different features of $A$ control
+the question. The obstruction to syndeticity can be expressed exactly
+by a single infinite packing. A second test, using the geometry of
+finite blocks alone, gives the window length explicitly. For example,
+the numbers with ternary digits $0$ and $1$ have every integer as a
+recurring difference. Allowing the excess at a split to grow even
+logarithmically can give arbitrarily long gaps. Both examples have
+zero upper Banach density.
+
+The question is open-ended. We give explicit conditions and determine
+their scope. Whether these constitute a satisfactory resolution is a
+matter of mathematical judgment. We claim no priority or editorial
+decision on the problem.
+
+\smallskip
+\noindent{\small\textbf{2020 MSC.} 11B34, 11B05.
+\quad\textbf{Keywords.} Difference sets, syndeticity, packing, sparse sets.}
+
+\clearpage
+\head{A characterization by translated tails}\label{sec:packing}
+For a width sequence $w\colon\N\to\N$, strictly increasing natural shifts
+$t_i$ and arbitrary natural cutoffs $r_i$, form the sets
+\begin{equation}\label{eq:tails}
+ \tail_i=\bigcup_{\substack{a\in A\\a\ge r_i}}[a+t_i,a+t_i+w_i].
+\end{equation}
+Width counts steps, so each interval in this union contains $w_i+1$
+integers. A packing means that these sets are pairwise disjoint.
+
+\begin{theorem}[Packing criterion]\label{thm:pack}
+For every $A\subseteq\N$ the following statements are equivalent.
+\begin{enumerate}
+\item Some positive integer $K$ works for $A$.
+\item No packing exists for $w_i=i$.
+\item No packing exists for any unbounded width sequence.
+\end{enumerate}
+If the first statement fails, every prescribed width sequence admits a
+packing, including bounded and nonmonotone sequences.
+\end{theorem}
+
+\begin{lemma}[Two finite reductions]\label{lem:finite}
+If a finite set $I\subseteq\Z$ misses $\DA$, there is an $R$ such that
+$a-b\notin I$ whenever $a,b\in A$ and $b\ge R$.
+If $\DA$ is not syndetic, then, for every $L\in\N$, some interval
+$[s,s+L]$ with $s\ge0$ misses $\DA$.
+\end{lemma}
+\begin{proof}
+The first claim follows by taking the union over $d\in I$ of the finite
+sets of pairs representing $d$ and bounding their second coordinates.
+Use $R=0$ if the union is empty. For the second claim, take a disjoint
+window $[z,z+2L+2)$. If $z+L\le0$, reflect $[z,z+L]$ about zero.
+Reflection preserves avoidance because swapping witnesses negates the
+difference. Otherwise $[\max(0,z),\max(0,z)+L]$ lies in the window.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pack}]
+Suppose $K$ works. Choose $j\ge 1$ with $w_j\ge K-1$ and put $i=j-1$.
+There exists $d\in\DA$ with
+\[
+     t_j-t_i\le d\le t_j-t_i+K-1 .
+\]
+For fixed $d$, bounding either coordinate leaves only finitely many
+representations. Choose $a-b=d$ with $a\ge r_i$ and $b\ge r_j$.
+Then $a+t_i$ lies between $b+t_j$ and $b+t_j+K-1$.
+Thus $a+t_i\in\tail_i\cap\tail_j$. This proves (1) implies (3), and
+(3) implies (2) by choosing the identity sequence.
+
+Conversely suppose that no $K$ works, and fix $w$. Start with $t_0=r_0=0$.
+Having reached $p=t_{j-1}$, put $W=\max_{0\le i\le j}w_i$ and
+$L=p+2W+1$. Take $[s,s+L]$ and its cutoff $R$ from
+Lemma~\ref{lem:finite}. Define
+\[
+    t_j=p+W+s+1,\qquad r_j=R .
+\]
+An intersection with the interval of any $i<j$ would force
+$t_j-t_i-w_i\le a-b\le t_j-t_i+w_j$ for some $b\ge R$.
+The lower bound is at least $s+1$ and the upper bound at most $s+L$.
+This is impossible. The shifts strictly increase and the recursion
+gives the desired packing. The argument also covers finite and empty $A$.
+\end{proof}
+
+\clearpage
+\head{Why the widths matter}\label{sec:widths}
+
+We now show that unboundedness of the prescribed widths is essential
+for a test that applies to all $A$. This observation supplements the Lean
+statements.
+
+\subsection*{A single bounded profile cannot test syndeticity}
+Fix $C\ge0$ and take $q=2C+2$. Put
+\[
+ P=\{d\ge1:d\equiv C+1\pmod q\}.
+\]
+List the elements of $P$ with each occurring infinitely often, for
+example by concatenating its initial segments of lengths $1,2,\ldots$.
+Call the resulting terms $d_1,d_2,\ldots$. Starting at $x_1=0$, put
+\[
+ x_{n+1}=x_n+d_n+n+1,\qquad
+ A=\bigcup_{n\ge1}\{x_n,x_n+d_n\}.
+\]
+For a fixed positive distance $d$, a pair crossing from block $n$ to
+a later block has distance at least $n+1$. Only finitely many first
+blocks are possible and each first point determines its partner.
+The positive recurring distances are therefore exactly $P$. In
+particular $\DA=\{0\}\cup P\cup(-P)$ is syndetic.
+
+Now prescribe any $w_i\le C$ and take $t_i=iq$. If $i<j$, the interval
+\[
+ [(j-i)q-C,(j-i)q+C]
+\]
+contains neither zero nor a member of $P$ or $-P$. For each new $j$,
+apply Lemma~\ref{lem:finite} to the union of these intervals over $i<j$.
+The resulting cutoff excludes every earlier intersection. Thus the
+same $A$ admits a packing for every profile bounded by $C$.
+
+Together with Theorem~\ref{thm:pack}, this determines exactly which
+fixed profiles work as tests on \emph{all} sets. They are the unbounded
+ones. For $C=0$ the example has precisely the odd recurring differences
+together with zero, yet distinct even translates intersect only finitely.
+
+\subsection*{Relation to density and earlier work}
+Stewart and Tijdeman~\cite[Theorem 2]{st} proved a finite translate
+cover for nonnegative recurring differences under positive upper
+asymptotic density. In the notation of Protasov~\cite[\S3]{protasov},
+$\DA$ is the combinatorial derivation of $A$ in $\Z$, and the desired
+property is $\Delta$-largeness. Pairwise finite intersections of
+infinitely many translates occur in the definition of almost
+$P$-smallness. For an increasing list of shifts, deleting a finite
+initial segment at each step converts pairwise finite intersections
+into disjoint tails.
+
+The working report~\cite{report} discusses both finite packings of
+translates and sparse realizations of recurring differences. The test
+in~\eqref{eq:tails} uses one countable family, separate cutoffs and
+prescribed thickening. Our second test instead looks inside finite
+subsets of $A$.
+
+\clearpage
+\head{A finite condition on the gaps in a block}\label{sec:blocks}
+
+For a nonempty finite set $X$ of integers write
+$H(X)=[\min X,\max X]$, $\spn X=\max X-\min X$ and
+$\pk X$ for the largest jump between consecutive points, or zero for
+a singleton. Fix $E\colon\N\to\N$.
+
+\begin{definition}\label{def:block}
+A point of $A$ is an $E$-block. Two $E$-blocks $X_1,X_2$ may be joined
+when $b=\max X_1<c=\min X_2$ and, on putting
+$g=c-b$ and $s=\min(\spn X_1,\spn X_2)$, we have
+\begin{equation}\label{eq:join}
+  \max(\pk X_1,\pk X_2)\le g\le s+E(s).
+\end{equation}
+Their union is then an $E$-block of peak $g$.
+Write $\mathcal B_E(A)$ if for every $L,R\in\N$ there is an $E$-block
+$X\subseteq A$ with $\min X\ge R$ and $\spn X\ge L$.
+\end{definition}
+
+A block selects points. Extra elements of $A$ between them are harmless.
+At a tie for the largest jump, any split satisfying the recursive rules
+is allowed. Both the shape and the chosen points may change with $L,R$.
+The following lemma is a finite counterpart of the gap comparison used in
+Cantor set intersection arguments, such as the Newhouse gap lemma discussed
+in~\cite[\S3.3]{yu}. Our proof uses integer intervals.
+
+\begin{lemma}[Cross differences]\label{lem:cross}
+Let $K\ge1$ and $E(s)\le K$ for all $s$. If $X,Y$ are $E$-blocks and
+\begin{equation}\label{eq:compat}
+ \pk X\le \spn Y+K,\qquad \pk Y\le \spn X+K,
+\end{equation}
+then every $K$-window meeting $H(X)-H(Y)$ meets $X-Y$.
+\end{lemma}
+
+\begin{proof}
+Write $H(X)=[l,r]$, $H(Y)=[u,v]$. The target condition is
+\begin{equation}\label{eq:target}
+ l-v<z+K,\qquad z\le r-u.
+\end{equation}
+Induct on $\spn X+\spn Y$. For two points, \eqref{eq:target} says
+exactly that the difference lies in the window.
+
+First suppose $p=\pk X\ge q=\pk Y$ and $p>0$. Split $X$ at its
+root jump $c-b=p$. Each child has peak at most $p\le v-u+K$.
+Also $q\le p\le s+K$, so the other block is compatible with
+\emph{either} child. If $z\le b-u$, the left child retains
+\eqref{eq:target}. Otherwise
+\[
+ c-v=(b-u)+p-(v-u)\le b-u+K<z+K .
+\]
+The right child retains \eqref{eq:target}. Either choice reduces the
+induction parameter.
+
+When $q>p$, split $Y$ at $c-b=q$. Both children are compatible by
+the same inequalities with $X,Y$ exchanged. If $z\le r-c$, use the
+right child. Otherwise $l-b=(r-c)+q-(r-l)<z+K$ and the left child
+works. This proves the assertion in both orders.
+\end{proof}
+
+\clearpage
+\head{From finite blocks to recurring differences}\label{sec:main}
+
+\begin{theorem}[Block criterion]\label{thm:block}
+Suppose $\mathcal B_E(A)$ and $E(s)\le K$ for all $s$, where $K$ is
+a positive integer. Then $K$ works for $A$.
+\end{theorem}
+\begin{proof}
+Fix a window $[z,z+K)$. If it misses $\DA$, let $R$ be the cutoff
+of Lemma~\ref{lem:finite}. Choose a block $X$ beyond $R$ with
+$\spn X\ge |z|$. Its peak is at most its span, so the two copies
+$X,Y=X$ satisfy~\eqref{eq:compat}. Their hull difference contains $z$.
+Lemma~\ref{lem:cross} gives $a,b\in X$ with $a-b$ in the window,
+contradicting $b\ge R$.
+\end{proof}
+
+In particular for $K=1$ the conclusion is $\DA=\Z$. Recurrence comes
+from the freedom to pass a cutoff. The theorem requires no repeated
+block shape, limit of scaled blocks or monotonicity of $E$.
+
+\subsection*{One construction for testing all window lengths}
+For the rest of this section and the next, let $E$ be nondecreasing
+with $E(0)>0$. Start at $W_0=0$, $R_0=\{0\}$ and write
+\begin{align}
+ e_n&=E(W_n), & h_n&=2W_n+e_n, \notag\\
+ W_{n+1}&=3W_n+e_n, & R_{n+1}&=R_n\cup(h_n+R_n).
+ \label{eq:row}
+\end{align}
+Put $A_E=\bigcup_{n\ge0}R_n$. The sets are nested, have endpoints
+$0,W_n$ and satisfy $W_n\ge n$. The right copy starts at $h_n$,
+so the jump between the two copies is $W_n+e_n$.
+
+\begin{lemma}\label{lem:row}
+We have $\mathcal B_E(A_E)$. For every $n$,
+\begin{equation}\label{eq:gap}
+ (A_E-A_E)\cap (W_n,W_n+e_n)=\varnothing .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every translate of $R_n$ contained in $A_E$ is a block, by induction.
+The jump at the next join exceeds the child spans and attains the right
+side of~\eqref{eq:join}. Given $L,R$, take $n=L+R$. The right copy
+$h_n+R_n\subseteq R_{n+1}$ has the required span and position.
+
+For the gap claim take both points in a single large stage. A pair
+inside the same child can be translated back to the preceding stage
+without changing its difference. If this descent reaches $R_n$, the
+absolute difference is at most $W_n$. Otherwise it crosses a split
+between copies of $R_m$ for some $m\ge n$ and the distance is at least
+$W_m+e_m\ge W_n+e_n$. This excludes the entire open interval, even for
+differences occurring only once.
+\end{proof}
+
+\clearpage
+\head{Sharpness and uniform sparsity}\label{sec:sharp}
+
+\begin{theorem}[Exact threshold]\label{thm:sharp}
+For the same $A_E$ and any positive integer $K$,
+\begin{equation}\label{eq:optimal}
+ K\text{ works for }A_E\quad\Longleftrightarrow\quad
+ E(n)\le K\quad\text{for every }n\in\N .
+\end{equation}
+Consequently $\mathcal B_E(A)$ implies syndeticity of $D(A)$ for all
+$A\subseteq\N$ if and only if $E$ is bounded.
+\end{theorem}
+
+\begin{proof}
+An upper bound works by Lemma~\ref{lem:row} and
+Theorem~\ref{thm:block}. Conversely, apply the window property to
+$z=W_n+1$. The resulting difference is strictly greater than $W_n$
+and at most $W_n+K$. By~\eqref{eq:gap} it is at least $W_n+e_n$,
+so $E(n)\le E(W_n)=e_n\le K$. The universal assertion follows by
+using $A_E$ as a witness whenever $E$ is unbounded.
+\end{proof}
+
+This example certifies the optimal universal constant for each bounded
+positive nondecreasing allowance. The conclusion about unbounded
+allowances is existential. A set containing all naturals, for example,
+still has every integer as a recurring difference.
+
+\begin{proposition}[Uniform local count]\label{prop:sparse}
+For every $n,t\in\N$,
+\[
+   \#(A_E\cap[t,t+W_n])\le 2^n,\qquad
+   2W_n+1\ge 3^n .
+\]
+\end{proposition}
+\begin{proof}
+The second bound follows by induction from $e_n\ge1$. The two copies
+in~\eqref{eq:row} are disjoint, so $|R_n|=2^n$. For $m\ge n$ the jump
+between copies of $R_m$ exceeds $W_n$. Hence a window of span $W_n$
+meets at most one such copy. Starting at a stage containing all the
+finitely many points in the window, descend to one translate of $R_n$.
+If the starting stage is earlier, use nesting. This proves the count.
+\end{proof}
+
+\subsection*{Consequence for upper Banach density}
+For clarity, the following limit is a paper deduction from the finite
+inequality. Fix $n$ and cut any window of length $H$ into windows of
+length $W_n+1$, together with at most one short piece. Then
+\[
+ \limsup_{H\to\infty}\ \sup_{t\in\N}
+ \frac{\#(A_E\cap[t,t+H))}{H}
+ \le \frac{2^n}{W_n+1}\le 2(2/3)^n .
+\]
+Letting $n$ increase shows that the upper Banach density vanishes.
+At unit allowance $h_n=3^n$ and $W_n=(3^n-1)/2$. Thus $A_E$ consists
+of the numbers with ternary digits $0,1$, and Theorem~\ref{thm:block}
+gives $D(A_E)=\Z$. At constant allowance $c\ge1$ the entire
+construction is dilated by $c$, so $D(A_E)=c\Z$.
+
+\clearpage
+\head{Finite experiments and controls}\label{sec:experiments}
+The following computations test the endpoint conventions, split choices
+and sharpness predictions on finite sets. We carried them out after
+proving the main statements. They are reproducible with Python 3.11.14
+using \code{experiments/check.py}. The script uses integer arithmetic and
+no random sampling. The full output is in \code{experiments/results.json}.
+
+\subsection*{Experiment 1. Every normalized set of span at most nine}
+The prediction is that no jump in the sorted distinct differences of two
+admissible blocks exceeds the least compatible positive $K$.
+Translate each nonempty finite set to start at zero. Enumerate the
+$2^9=512$ choices of the remaining points among $1,\ldots,9$. For a
+singleton set $c(X)=1$. Otherwise, for each split at a largest jump
+$p$, compute
+\[
+ \max\{c(X_1),c(X_2),p-\min(\spn X_1,\spn X_2)\}
+\]
+and let $c(X)$ be the minimum over all tied splits. This is the smallest
+positive constant allowance for the full set by~\eqref{eq:join}. For every
+ordered pair compute
+\[
+ k=\max\{c(X),c(Y),\pk X-\spn Y,\pk Y-\spn X\}.
+\]
+Direct enumeration of all $x-y$ then supplies their largest consecutive
+jump $G$, with $G=0$ for a singleton. Both hull endpoints must occur.
+Given those endpoints, $G\le k$ is equivalent to the window conclusion
+of Lemma~\ref{lem:cross} for the selected points.
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Minimum $k$ & Ordered pairs & $G=k$ & $G>k$\\
+\midrule
+1&2,307&2,306&0\\
+2&56,027&17,322&0\\
+3&83,685&7,160&0\\
+4&59,548&2,256&0\\
+5&33,648&634&0\\
+6&15,784&170&0\\
+7&7,065&47&0\\
+8&3,057&13&0\\
+9&1,023&3&0\\
+\midrule
+Total&262,144&29,911&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Controls.}
+At $K=1$, take $X=\{0,1,3,4\}$ and $Y=\{0\}$. Both have unit
+allowance, but $\pk X=2>\spn Y+1$. The missing difference $2$ shows
+why compatibility matters. Conversely $X=Y=\{0,2\}$ satisfies both
+compatibility inequalities but fails the join rule for unit allowance.
+Its differences are $-2,0,2$. Both controls give the predicted failure.
+
+\clearpage
+\head{Testing the constructions}\label{sec:rows}
+\subsection*{Experiment 2. Four growth laws}
+For each allowance below, form all stages $0\le n\le9$ by~\eqref{eq:row}.
+The logarithmic law is $1+\lfloor\log_2(s+1)\rfloor$. The other
+laws are $1$, $3$ and $s+1$. We predicted a bounded maximum jump for
+the two constant laws and increasing jumps for the two unbounded laws.
+
+There is also a direct finite calculation. Write $F_n=R_n-R_n$ and
+$G_n$ for its largest jump. Then
+\[
+ F_{n+1}=(-h_n+F_n)\ \cup\ F_n\ \cup\ (h_n+F_n).
+\]
+These three copies, in that order, have disjoint hulls separated by
+jumps of $h_n-2W_n=e_n$. Thus $|F_n|=3^n$ and $G_{n+1}=\max(G_n,e_n)$
+with $G_0=0$. This calculation supplies a prediction independent of
+enumerating pairs and is supplementary to the Lean proof.
+
+\begin{center}
+ \includegraphics[width=0.98\linewidth]{rows.pdf}\\[-1pt]
+ \begin{minipage}{0.97\linewidth}\small
+ \textbf{Figure 1.} Stage three. Dots indicate selected points or
+ nonnegative differences. Crosses indicate missing differences.
+ In B the jump from $5$ to $8$ omits $6,7$. Lemma~\ref{lem:row}
+ shows that both remain absent in every later stage.
+ \end{minipage}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Stage 3}&\multicolumn{2}{c}{Stage 6}&\multicolumn{2}{c}{Stage 9}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Allowance & $W_3$ & $G_3$ & $W_6$ & $G_6$ & $W_9$ & $G_9$\\
+\midrule
+Unit&13&1&364&1&9,841&1\\
+Constant three&39&3&1,092&3&29,523&3\\
+Logarithmic&18&3&557&8&15,175&13\\
+Linear&21&6&1,365&342&87,381&21,846\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At each of the 40 stages the script formed all ordered differences,
+checked their cardinality and largest jump, and tested every earlier
+forbidden interval. A sliding window on the sorted points gave maximum
+count $2^i$ at span $W_i$ for all $0\le i\le n$. There were no
+discrepancies. Each final stage had 512 points and 19,683 distinct signed
+differences. Finite data alone cannot establish infinite recurrence.
+
+\clearpage
+\head{Formal proof and reproducibility}\label{sec:lean}
+The exact statements are in
+\href{\src/blob/\pin/Challenge.lean}{\code{Challenge.lean}} and the
+proofs in \href{\src/blob/\pin/Solution.lean}{\code{Solution.lean}}
+at commit \hashlink. The project pins Lean 4.37.0-rc1 and Mathlib
+revision \texttt{31ce06e}. All eleven names in
+\code{comparator.json} are in the \code{Erdos332} namespace.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.67\linewidth}@{}}
+\toprule
+Declaration & Checked assertion\\
+\midrule
+\code{pack\_of\_unbounded} & Failure of syndeticity gives a packing for every sequence of widths.\\
+\code{erdos\_332} & The intersection condition with $w_i=i$ implies bounded gaps.\\
+\code{packing\_iff} & The same condition is necessary for every $A\subseteq\N$.\\
+\code{cross} & Compatible blocks give a witness in the two hulls for every target window.\\
+\code{blocks\_bound} & Remote blocks with $E\le K$ imply the $K$-window property.\\
+\code{example\_blocks} & The binary union supplies the required remote blocks.\\
+\code{example\_gap} & Every ordinary difference avoids the intervals in~\eqref{eq:gap}.\\
+\code{optimal} & The window bound on the binary union is equivalent to $E\le K$.\\
+\code{sharp} & The universal block criterion holds exactly for bounded $E$ in the stated class.\\
+\code{sparse} & Every finite selection in a window of span $W_n$ has at most $2^n$ points, with $2W_n+1\ge3^n$.\\
+\code{full} & Unit allowance gives all of $\Z$ as recurring differences.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal block predicate stores endpoints and a peak with a recursive
+proof of the joins. It does not store a list of selected points.
+The conclusion of \code{cross} locates points of $A$ in the two hulls.
+The proof here uses the leaves of the trees, which also proves the
+selected-point formulation. The implication for arbitrary unbounded
+widths in Theorem~\ref{thm:pack} follows by the displayed choice of
+$j$. The checked reverse implication uses $i=K$, $j=K+1$ for identity
+widths. Section~\ref{sec:widths}, the density limit, and the finite
+experiments are paper arguments or computations.
+
+\subsection*{Reproduction}
+In the public repository~\cite{code}, run the following at its paper
+revision with the pinned toolchain and Mathlib cache available.
+\begin{verbatim}
+lake build Challenge Solution
+python3 experiments/check.py > /tmp/erdos332-results.json
+diff -u experiments/results.json /tmp/erdos332-results.json
+\end{verbatim}
+The challenge deliberately leaves proofs open for comparison.
+The solution has no proof holes. Its axiom reports list only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The \href{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49672918649}{Palomar mechanical report}
+recorded acceptance by Lean, con-ron and NanoDa for the pinned proof.
+This checks the stated formal implications, independently of the
+historical or editorial status of the question.
+
+\clearpage
+\head{Conclusions and limitations}
+The obstruction in the first test is exact. If arbitrarily long windows
+miss the recurring differences, the next shift can always be chosen so
+that one finite hole excludes all earlier overlaps at once. Conversely,
+a working window supplies a common point in two translated tails. The
+argument applies even when no density exists.
+
+The second test translates local geometry into an explicit global
+bound. At unit allowance, a set uniformly sparse in long intervals can
+have every signed difference recurring. A positive nondecreasing
+allowance that tends to infinity, however slowly, permits a set having
+arbitrarily long holes already among its ordinary differences. The
+example distinguishes the size of individual jumps from the additive
+excess over the shorter adjacent span.
+
+The block test is a sufficient condition. The necessity in
+Theorem~\ref{thm:sharp} concerns a guarantee for \emph{every} set with
+the specified blocks. A particular set can have bounded recurring gaps
+for other reasons. The proof of optimality uses monotonicity twice,
+to keep old gaps empty and to pass from $E(W_n)$ to $E(n)$.
+No classification for arbitrary nonmonotone allowances is asserted.
+
+\subsection*{Authorship, methods and availability}
+Stefan Creadore initiated the project, reports having examined the packing
+and block arguments, and takes responsibility as author and maintainer.
+OpenAI Codex (GPT-6) selected the question, developed the
+arguments and Lean proofs in this project, searched the literature,
+wrote and ran the finite experiments, generated the diagram from the
+recursion, and drafted this manuscript. The computations use the
+integer sets specified in Sections~\ref{sec:experiments} and~\ref{sec:rows}.
+The proof, scripts and preprint are public under the Apache 2.0 license.
+No independent human peer review is claimed.
+
+\begingroup
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{bloom} T. F. Bloom, \href{https://www.erdosproblems.com/332}{Erd\H{o}s Problem 332}, Erd\H{o}s Problems database.
+\bibitem{fc} The Formal Conjectures Authors, \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/332.lean}{Erd\H{o}s Problem 332, Lean statement}, revision \texttt{9097e2f}, 2025. Source of the signed conventions and the two target definitions.
+\bibitem{st} C. L. Stewart and R. Tijdeman, \href{https://doi.org/10.4153/CJM-1979-085-6}{On infinite-difference sets}, \emph{Canadian Journal of Mathematics} \textbf{31} (1979), 897--910.
+\bibitem{protasov} I. V. Protasov, \href{https://arxiv.org/abs/1210.0696}{Combinatorial derivation}, arXiv:1210.0696, 2012.
+\bibitem{report} Erd\H{o}s Problem a Day, \href{https://erdosproblemaday.com/report/332}{Problem 332, working report on the upper Banach density boundary}, 28 July 2026.
+\bibitem{yu} H. Yu, \href{https://doi.org/10.1017/etds.2022.2}{Fractal projections with an application in number theory}, \emph{Ergodic Theory and Dynamical Systems} \textbf{43} (2023), 1760--1784.
+\bibitem{code} S. Creadore, \href{\src}{Packing translated tails and sharp bounds for recurring differences}, Lean 4 sources and experiments, 2026. Proof revision \hashlink.
+\end{thebibliography}
+\endgroup
+\end{document}
