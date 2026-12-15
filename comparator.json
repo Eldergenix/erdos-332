@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos332.pack_of_unbounded",
+    "Erdos332.erdos_332",
+    "Erdos332.packing_iff",
+    "Erdos332.cross",
+    "Erdos332.blocks_bound",
+    "Erdos332.example_blocks",
+    "Erdos332.example_gap",
+    "Erdos332.optimal",
+    "Erdos332.sharp",
+    "Erdos332.sparse",
+    "Erdos332.full"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

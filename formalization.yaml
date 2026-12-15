@@ -1,0 +1,97 @@
+version: "v0.4"
+project:
+  name: "Packing translated tails and sharp bounds for recurring differences"
+  description: >-
+    For a set A of natural numbers, let D(A) consist of the integer differences
+    with infinitely many ordered representations in A. We give a structural
+    answer to Erdős problem 332. D(A) has bounded gaps exactly when translated
+    tails of A thickened by intervals of successively increasing widths cannot
+    be packed disjointly. If bounded gaps fail, any prescribed sequence of
+    widths admits a packing. We also give a finite geometric criterion. Build
+    blocks by splitting at a largest jump and require the jump to be at most
+    the shorter child span s plus E(s). Arbitrarily wide blocks arbitrarily
+    far out force every K consecutive integers to meet D(A) when K is positive
+    and bounds E. For positive nondecreasing E this is optimal. One explicit
+    sparse set for each E realizes the exact window threshold, including
+    unbounded gaps for unbounded E and every integer recurring for unit E.
+  authors: ["Stefan Creadore"]
+  responsible_maintainers: ["Stefan Creadore"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B34", "11B05"]
+sources:
+  - title: "Erdős Problem #332"
+    authors: ["Thomas F. Bloom"]
+    contributors:
+      - name: "Paul Erdős"
+        role: "Problem proposer"
+    type: "web discussion"
+    id: "https://www.erdosproblems.com/332"
+    relationship: background
+    note: "Open-ended question on sufficient conditions. The precise signed version follows Formal Conjectures."
+  - title: "Erdős problem #332: live audit and a sharp upper-Banach-density boundary"
+    id: "https://erdosproblemaday.com/report/332"
+    type: "web report"
+    relationship: adapts
+    location: "Translate argument in the positive-density proof and the final packing discussion"
+    note: >-
+      We adapt the report's finite-translate packing approach to sequences
+      with prescribed widths and separate cutoffs. The report also treats
+      sparse realization by pairs. Our binary block construction addresses a
+      different extremal question. We do not use the report as a proof oracle.
+  - title: "Combinatorial Derivation"
+    authors: ["Igor V. Protasov"]
+    type: paper
+    id: "https://arxiv.org/abs/1210.0696"
+    location: "Section 3 of the arXiv version"
+    relationship: background
+    note: "The notions of Δ-large and almost P-small explain the relation to existing translate criteria."
+  - title: "Fractal projections with an application in number theory"
+    authors: ["Han Yu"]
+    type: paper
+    id: "https://doi.org/10.1017/etds.2022.2"
+    location: "Section 3.3, Theorem 3.2"
+    relationship: background
+    note: "Analogy with the Newhouse gap lemma. The finite additive-error estimate is proved directly."
+  - title: "Erdős Problems Wiki, problem 332"
+    type: "web discussion"
+    id: "https://erdosproblems.ai/wiki/problems/integer_sequences/E0332"
+    relationship: background
+    note: "Context on earlier density results and problem status."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/332.lean"
+    relationship: adapts
+    note: >-
+      We retain the definitions of recurring signed differences and bounded
+      gaps, replace the unknown answer predicate with an explicit packing
+      condition, and prove both directions. No dependency on a conjecture.
+status:
+  scope: >-
+    All eleven claims in comparator.json are proved in Solution.lean. The
+    separate Challenge file leaves those proofs open for comparison. The density
+    limit in the README is an informal consequence of the proved finite bounds.
+    Novelty and acceptance as a complete resolution of the open-ended question
+    are unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: autonomous
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Codex selected this question from the requested problem family,
+        examined sources, developed the mathematical arguments, wrote and
+        checked the Lean proofs, and prepared the exposition and packaging.
+  notes: "Stefan Creadore requested the project and accepted responsibility as author and maintainer."
+fidelity:
+  divergences: >-
+    The question leaves the choice of sufficient conditions to human judgment.
+    The packing equivalence holds for all sets of naturals. Optimality concerns
+    the specified block criterion with positive nondecreasing E. No uniqueness
+    or historical priority is asserted.
+review:
+  status: "unchecked"
+  notes: "Local Lean compilation and axiom checks only. No independent human review is claimed."
