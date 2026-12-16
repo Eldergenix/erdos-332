@@ -8,6 +8,7 @@ OpenAI Codex (GPT-6) developed the arguments and the Lean 4 proofs.
 [LaTeX source](paper/main.tex) ·
 [Lean proof](Solution.lean) ·
 [Experiment results](experiments/results.json) ·
+[Isolated spikes](experiments/spikes.json) ·
 [Palomar verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49672918649)
 
 For a set A of natural numbers, write D(A) for the integers d having infinitely
@@ -114,6 +115,23 @@ one possible remainder. For fixed n, the limiting upper proportion, uniformly
 in the starting point, is at most 2ⁿ/(Wₙ + 1) ≤ 2(2/3)ⁿ. Let n tend to
 infinity. The Lean statement is the uniform finite estimate.
 
+## 4. Arbitrary allowances
+
+The exact condition for the block hypothesis to force bounded gaps for
+every A is **E(0) = 0 or E is bounded**. In the first case no two points
+can be joined, so the implication is vacuous. In the other cases there
+is no need to assume that E is nondecreasing.
+
+An unbounded E can have isolated spikes that the earlier recursion
+misses. To reach a spike, start with a block of span W and peak p with
+0 < p < W. Append copies using jumps p and then p + 1. Each copy adds
+W + p or W + p + 1 to the span, so every span s ≥ W + (W + p)² is
+attainable. Join two copies of this enlarged block with a jump s + E(s).
+No distance lies strictly between s and s + E(s). All subsequent jumps
+are at least as large, preserving the hole. Choosing successively larger
+spikes creates arbitrarily long holes in the difference set itself.
+Theorem 7.1 and [Arbitrary.lean](Arbitrary.lean) give the full proof.
+
 ## Context and provenance
 
 The [problem wiki](https://erdosproblems.ai/wiki/problems/integer_sequences/E0332)
@@ -142,26 +160,29 @@ All eleven compared statements are proved directly in Lean from Mathlib.
 ## Reproducing the paper
 
 The [mechanically checked proof revision](https://github.com/Eldergenix/erdos-332/tree/1c8a3ac7c1c831868746642081482ea42ea705c2)
-contains the eleven claims described in Section 9. The [supplementary Lean proof](Profiles.lean),
-paper and experiments were added afterwards. The supplement proves that
-a prescribed sequence of widths detects bounded gaps for every set if and
-only if it is unbounded. Its theorem `Erdos332.Profiles.profile_iff` is
-locally checked, separate from the eleven compared statements. The density
-limit follows on paper from the formal finite bounds.
+contains the eleven claims described in Section 11. Two supplementary
+theorems passed local Lean checks after that submission.
+[Profiles.lean](Profiles.lean) proves that a prescribed sequence of widths
+detects bounded gaps for every set if and only if it is unbounded
+(`Erdos332.Profiles.profile_iff`). [Arbitrary.lean](Arbitrary.lean) treats
+every allowance (`Erdos332.Arbitrary.classification`). The density limit
+follows on paper from the formal finite bounds.
 
 Run the following from the repository root with Python 3.10 or later.
-The first command requires only the standard library. The second compares
-the full integer output with the recorded results.
+Both scripts use only the standard library. The comparisons check the
+full integer output against the recorded results.
 
 ```sh
 python3 experiments/check.py > /tmp/erdos332-results.json
 diff -u experiments/results.json /tmp/erdos332-results.json
+python3 experiments/spikes.py | diff -u experiments/spikes.json -
 ```
 
 The tests exhaust all 262,144 ordered pairs of normalized sets of span at
 most nine. The largest jump reached the bound in 29,911 cases and exceeded
 it in none. Two controls remove hypotheses. Four recursively constructed
-families are also checked through stage nine.
+families are also checked through stage nine. The isolated spike experiment
+reaches spans 16 and 8,192, with jumps of 5 and 14 in the differences.
 
 The figure is included in [paper](paper) and can be regenerated with
 `python3 experiments/diagram.py` using ReportLab 4.4.10. Compile with
@@ -176,6 +197,7 @@ With the pinned Lean toolchain and Mathlib cache available, run
 ```sh
 lake build Challenge Solution
 lake env lean Profiles.lean
+lake env lean Arbitrary.lean
 ```
 
 [Challenge.lean](Challenge.lean) intentionally omits the eleven proofs for

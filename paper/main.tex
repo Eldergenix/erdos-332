@@ -58,11 +58,12 @@ arbitrarily wide such blocks occur beyond every cutoff, every $K$
 consecutive integers meet $D(A)$. This bound is optimal. For every
 positive nondecreasing allowance $E(s)$ we construct a set of zero upper
 Banach density whose admissible window lengths are exactly the positive
-integer upper bounds for $E$. The main results and the uniform finite
-sparsity bound are verified in Lean~4.
+integer upper bounds for $E$. For arbitrary $E$ with $E(0)>0$, the block condition
+guarantees syndeticity for every set exactly when $E$ is bounded.
+The main results and the finite sparsity bound are verified in Lean~4.
 \end{abstract}
 
-\head{The question and the two tests}
+\head{Introduction}
 We use $\N=\{0,1,\ldots\}$. All intervals in the proofs contain integers.
 For $A\subseteq\N$ define
 \[
@@ -73,14 +74,17 @@ $\win_K(z)=[z,z+K)$ meets $\DA$ for every $z\in\Z$.
 A set with some such $K$ is called syndetic. Erd\H{o}s problem 332
 asks for sufficient conditions on $A$ for this property~\cite{bloom,fc}.
 
-The thesis of this paper is that two different features of $A$ control
-the question. The obstruction to syndeticity can be expressed exactly
+\noindent\textbf{Thesis.} The obstruction to syndeticity can be expressed exactly
 by a single infinite packing. A second test, using the geometry of
 finite blocks alone, gives the window length explicitly. For example,
 the numbers with ternary digits $0$ and $1$ have every integer as a
 recurring difference. Allowing the excess at a split to grow even
 logarithmically can give arbitrarily long gaps. Both examples have
 zero upper Banach density.
+
+\noindent\textbf{Hypotheses.} The packing test makes no assumption on $A$.
+For the geometric test we require arbitrarily wide blocks beyond every cutoff.
+Section~\ref{sec:arbitrary} treats even allowances with isolated spikes.
 
 The question is open-ended. We give explicit conditions and determine
 their scope. Whether these constitute a satisfactory resolution is a
@@ -381,10 +385,68 @@ gives $D(A_E)=\Z$. At constant allowance $c\ge1$ the entire
 construction is dilated by $c$, so $D(A_E)=c\Z$.
 
 \clearpage
+\head{Removing the monotonicity hypothesis}\label{sec:arbitrary}
+
+The recursion in~\eqref{eq:row} only samples $E$ at its own spans.
+An unbounded function can be small at every sampled point. To reach
+an arbitrary large value, we first adjust the span without destroying
+any earlier hole.
+
+\begin{theorem}[Classification for arbitrary allowances]\label{thm:arbitrary}
+For every $E\colon\N\to\N$ the following equivalence holds.
+\[
+ \bigl(\forall A\subseteq\N,\ \mathcal B_E(A)\Rightarrow
+ D(A)\text{ is syndetic}\bigr)
+ \quad\Longleftrightarrow\quad
+ E(0)=0\quad\text{or}\quad \sup_s E(s)<\infty .
+\]
+\end{theorem}
+
+\begin{proof}
+If $E(0)=0$, the first join of two points would require a positive
+jump at most zero. All blocks are singletons, so the implication is
+vacuous. A bounded $E$ is covered by Theorem~\ref{thm:block}. Suppose
+now $E(0)>0$ and $E$ is unbounded.
+
+Begin with $X=\{0,1,2\}$, an allowed block of span $W=2$ and peak $p=1$.
+For any such block with $0<p<W$, put $D=W+p$. We can extend it to
+every prescribed span $s\ge W+D^2$. Indeed, write
+\[
+ s-W=qD+r,\qquad 0\le r<D\le q .
+\]
+Append $q$ copies of $X$, first with $q-r$ jumps of size $p$ and
+then with $r$ jumps of size $p+1$. Each jump dominates the previous
+peak and is at most the shorter child span $W$. The final span is
+$W+(q-r)D+r(D+1)=s$. All cross-copy distances are at least $p$,
+so every previously empty interval of differences $(u,v)$ with
+$v\le p$ remains empty.
+
+At step $n\ge0$, choose $s\ge W+D^2+n$ with $E(s)>n$. Such an $s$
+exists because the finitely many earlier values have a finite maximum.
+Extend $X$ to span $s$ as above and join two copies of this extended
+block with jump $g=s+E(s)$. This join attains the permitted upper
+bound. The new block has peak $g$ and span $2s+g>g$. Within one
+copy all distances are at most $s$, and across copies they are at
+least $g$. We have made the new hole $(s,s+n+1)$ without filling
+any older one. The right copy starts at $s+g\ge n$ and has span
+$s\ge n$.
+
+Take the union of these nested blocks. The right copies witness
+$\mathcal B_E(A)$. Every two points lie together in some sufficiently
+late block, so the holes persist in $A-A$. For any $K\ge1$ use
+$n=K$ to exclude every difference in $[s+1,s+K+1)$. Thus $D(A)$
+has no working window length.
+\end{proof}
+
+Theorem~\ref{thm:arbitrary} is checked in \code{Arbitrary.lean}.
+The uniform sparsity estimate in Proposition~\ref{prop:sparse} concerns
+the original two-copy construction. It is not assumed in this proof.
+
+\clearpage
 \head{Finite experiments and controls}\label{sec:experiments}
 The following computations test the endpoint conventions, split choices
-and sharpness predictions on finite sets. We carried them out after
-proving the main statements. They are reproducible with Python 3.11.14
+and sharpness predictions on finite sets. We ran these checks after
+proving the corresponding statements. They are reproducible with Python 3.11.14
 using \code{experiments/check.py}. The script uses integer arithmetic and
 no random sampling. The full output is in \code{experiments/results.json}.
 
@@ -489,7 +551,64 @@ discrepancies. Each final stage had 512 points and 19,683 distinct signed
 differences. Finite data alone cannot establish infinite recurrence.
 
 \clearpage
-\head{Formal proof and reproducibility}\label{sec:lean}
+\head{A test with isolated spikes}\label{sec:spikeexp}
+\subsection*{Experiment 3. Hypothesis and design}
+Our hypothesis was that a recursion tied to its current span can miss
+all exceptional values, while a construction with adjustable spans can
+force a growing sequence of gaps. We chose the irregular allowance
+\[
+ E(s)=
+ \begin{cases}
+  1 & s=0,\\
+  j+1 & s=2^j,\quad j\ge1,\\
+  0 & \text{otherwise}.
+ \end{cases}
+\]
+The original recursion has $W_1=1$ and $W_n=3^{n-1}$ for $n\ge1$.
+These spans are odd and never encounter a positive power of two with
+exponent at least one. From stage one the specified jump equals the
+child span. In the adjusted construction, choose the first power of
+two at least $W+(W+p)^2+n$ at step $n$. This deliberately samples
+the spikes.
+
+\subsection*{Method}
+The script \code{experiments/spikes.py} computes the first ten original
+widths and makes two successive extensions starting from $\{0,1,2\}$.
+For a finite row $X$ it encodes membership by the bits of
+$B=\sum_{x\in X}2^x$. The bitwise union of the integers
+$\lfloor B/2^a\rfloor$ for $a\in X$ records the nonnegative differences.
+Indeed bit $d$ occurs in the shift by $a$ exactly when $a+d\in X$.
+This computes the difference set directly, without using the predicted
+hole locations. The checks require both endpoints of each gap to be
+present and every interior integer absent, including at the next step.
+
+\subsection*{Results}
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Step 0 & Step 1\\
+\midrule
+Input span $W$ and peak $p$ & $(2,1)$ & $(53,21)$\\
+Minimum target span & 11 & 5,530\\
+Chosen span $s$ & 16 & 8,192\\
+Quotient $q$ and remainder $r$ & $(4,2)$ & $(109,73)$\\
+New row size & 30 & 6,600\\
+New span & 53 & 24,590\\
+Distinct nonnegative differences & 50 & 24,470\\
+Largest jump between differences & 5 & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first stage misses $17,\ldots,20$. They stay absent in the second
+stage, which also misses $8193,\ldots,8205$. The jumps are exactly
+$E(16)=5$ and $E(8192)=14$. The data in \code{experiments/spikes.json}
+give a finite check of the mechanism. The persistence of all future
+holes is proved by induction in Theorem~\ref{thm:arbitrary}.
+
+\clearpage
+\head{Lean 4 proofs and reproducibility}\label{sec:lean}
 The exact statements are in
 \href{\src/blob/\pin/Challenge.lean}{\code{Challenge.lean}} and the
 proofs in \href{\src/blob/\pin/Solution.lean}{\code{Solution.lean}}
@@ -518,19 +637,17 @@ Declaration & Checked assertion\\
 \end{tabular}
 \end{center}
 
-The formal block predicate stores endpoints and a peak with a recursive
-proof of the joins. It does not store a list of selected points.
-The conclusion of \code{cross} locates points of $A$ in the two hulls.
-The proof here uses the leaves of the trees, which also proves the
-selected-point formulation. The implication for arbitrary unbounded
-widths in Theorem~\ref{thm:pack} follows by the displayed choice of
-$j$. The checked reverse implication uses $i=K$, $j=K+1$ for identity
-widths. The additional \code{Profiles.lean} proves the classification
-for all width sequences, using a pairing function to repeat each
-distance. Its theorem \code{profile\_iff} passed local Lean with the same
-three axioms and lies outside the eleven compared statements.
-The density limit and the finite experiments are separate deductions
-or computations.
+The formal block predicate stores endpoints, a peak and the recursive
+joins. The conclusion of \code{cross} locates witnesses in the two hulls.
+The argument here selects leaves of the trees. In the reverse direction
+of \code{packing\_iff}, Lean takes $i=K$, $j=K+1$ and identity widths.
+
+Two further results passed local Lean with the same three axioms.
+\code{Profiles.lean} proves \code{profile\_iff} for arbitrary prescribed
+widths, using a pairing function to repeat each distance.
+\code{Arbitrary.lean} proves \code{classification} for unrestricted $E$.
+Both lie outside the eleven compared statements. The density limit is
+an informal consequence of the checked finite inequality.
 
 \subsection*{Reproduction}
 In the public repository~\cite{code}, run the following at its paper
@@ -538,8 +655,10 @@ revision with the pinned toolchain and Mathlib cache available.
 \begin{verbatim}
 lake build Challenge Solution
 lake env lean Profiles.lean
+lake env lean Arbitrary.lean
 python3 experiments/check.py > /tmp/erdos332-results.json
 diff -u experiments/results.json /tmp/erdos332-results.json
+python3 experiments/spikes.py | diff -u experiments/spikes.json -
 \end{verbatim}
 The challenge deliberately leaves proofs open for comparison.
 The solution has no proof holes. Its axiom reports list only
@@ -568,9 +687,10 @@ excess over the shorter adjacent span.
 The block test is a sufficient condition. The necessity in
 Theorem~\ref{thm:sharp} concerns a guarantee for \emph{every} set with
 the specified blocks. A particular set can have bounded recurring gaps
-for other reasons. The proof of optimality uses monotonicity twice,
-to keep old gaps empty and to pass from $E(W_n)$ to $E(n)$.
-No classification for arbitrary nonmonotone allowances is asserted.
+for other reasons. For irregular allowances the adjustable construction
+reaches any sufficiently large span using just two consecutive jump sizes.
+It yields the classification of Theorem~\ref{thm:arbitrary} without a
+monotonicity assumption.
 
 \subsection*{Authorship, methods and availability}
 Stefan Creadore initiated the project, reports having examined the packing
@@ -579,7 +699,7 @@ OpenAI Codex (GPT-6) selected the question, developed the
 arguments and Lean proofs in this project, searched the literature,
 wrote and ran the finite experiments, generated the diagram from the
 recursion, and drafted this manuscript. The computations use the
-integer sets specified in Sections~\ref{sec:experiments} and~\ref{sec:rows}.
+integer sets specified in Sections~\ref{sec:experiments}--\ref{sec:spikeexp}.
 The proof, scripts and preprint are public under the Apache 2.0 license.
 No independent human peer review is claimed.
 
