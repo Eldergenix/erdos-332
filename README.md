@@ -109,11 +109,12 @@ For E identically one, the first three nontrivial stages have spans 1, 4,
 13 and the union consists of numbers with ternary digits 0 and 1.
 Every signed integer recurs (`full`).
 
-As an informal consequence of the finite bounds, the upper Banach density
-is zero. Partition any long interval into windows of length Wₙ + 1 and
-one possible remainder. For fixed n, the limiting upper proportion, uniformly
+The finite bounds give zero upper Banach density. Partition any long
+interval into windows of length Wₙ + 1 and one possible remainder.
+For fixed n, the limiting upper proportion, uniformly
 in the starting point, is at most 2ⁿ/(Wₙ + 1) ≤ 2(2/3)ⁿ. Let n tend to
-infinity. The Lean statement is the uniform finite estimate.
+infinity. The supplementary proof in [Density.lean](Density.lean) gives a direct
+integer estimate for every tolerance 1/m.
 
 ## 4. Arbitrary allowances
 
@@ -131,6 +132,12 @@ No distance lies strictly between s and s + E(s). All subsequent jumps
 are at least as large, preserving the hole. Choosing successively larger
 spikes creates arbitrarily long holes in the difference set itself.
 Theorem 7.1 and [Arbitrary.lean](Arbitrary.lean) give the full proof.
+
+In fact every set whose recurring differences have unbounded gaps has
+zero upper Banach density. For m ≥ 1 take 2m disjoint translated tails
+of width zero. Bound their shifts by T and their cutoffs by R. A window of length
+H with C points of A gives 2m(C − R) ≤ H + T by disjointness. For
+H ≥ T + 2mR this gives C ≤ H/m, uniformly in the starting point.
 
 ## Context and provenance
 
@@ -160,13 +167,15 @@ All eleven compared statements are proved directly in Lean from Mathlib.
 ## Reproducing the paper
 
 The [mechanically checked proof revision](https://github.com/Eldergenix/erdos-332/tree/1c8a3ac7c1c831868746642081482ea42ea705c2)
-contains the eleven claims described in Section 11. Two supplementary
+contains the eleven claims described in Section 11. Four supplementary
 theorems passed local Lean checks after that submission.
 [Profiles.lean](Profiles.lean) proves that a prescribed sequence of widths
 detects bounded gaps for every set if and only if it is unbounded
 (`Erdos332.Profiles.profile_iff`). [Arbitrary.lean](Arbitrary.lean) treats
-every allowance (`Erdos332.Arbitrary.classification`). The density limit
-follows on paper from the formal finite bounds.
+every allowance (`Erdos332.Arbitrary.classification`).
+[Density.lean](Density.lean) proves both zero-density assertions
+(`Erdos332.example_zero` and
+`Erdos332.zero_of_unbounded`).
 
 Run the following from the repository root with Python 3.10 or later.
 Both scripts use only the standard library. The comparisons check the
@@ -198,6 +207,7 @@ With the pinned Lean toolchain and Mathlib cache available, run
 lake build Challenge Solution
 lake env lean Profiles.lean
 lake env lean Arbitrary.lean
+lake env lean Density.lean
 ```
 
 [Challenge.lean](Challenge.lean) intentionally omits the eleven proofs for

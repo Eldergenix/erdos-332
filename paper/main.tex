@@ -60,7 +60,7 @@ positive nondecreasing allowance $E(s)$ we construct a set of zero upper
 Banach density whose admissible window lengths are exactly the positive
 integer upper bounds for $E$. For arbitrary $E$ with $E(0)>0$, the block condition
 guarantees syndeticity for every set exactly when $E$ is bounded.
-The main results and the finite sparsity bound are verified in Lean~4.
+The main results, including uniform density zero, are verified in Lean~4.
 \end{abstract}
 
 \head{Introduction}
@@ -369,16 +369,19 @@ finitely many points in the window, descend to one translate of $R_n$.
 If the starting stage is earlier, use nesting. This proves the count.
 \end{proof}
 
-\subsection*{Consequence for upper Banach density}
-For clarity, the following limit is a paper deduction from the finite
-inequality. Fix $n$ and cut any window of length $H$ into windows of
-length $W_n+1$, together with at most one short piece. Then
-\[
- \limsup_{H\to\infty}\ \sup_{t\in\N}
- \frac{\#(A_E\cap[t,t+H))}{H}
- \le \frac{2^n}{W_n+1}\le 2(2/3)^n .
-\]
-Letting $n$ increase shows that the upper Banach density vanishes.
+\subsection*{Zero upper Banach density}
+We use the following equivalent formulation of uniform density zero.
+For each positive integer $m$, all sufficiently long windows of length
+$H$ contain at most $H/m$ points, uniformly in their starting position.
+This suffices for every real tolerance since $1/m$ can be arbitrarily small.
+
+For $A_E$ take $n=8m$ and $w=W_n+1$. The elementary inequality
+$(n+2)2^n\le2\cdot3^n$ follows by induction and gives $2m\,2^n\le w$
+by Proposition~\ref{prop:sparse}. Partition a window of length $H$ into
+pieces of length $w$ and at most one shorter piece. Its point count $C$
+satisfies $2mC\le H+w$. Thus $mC\le H$ as soon as $H\ge w$.
+This argument is formalized as \code{example\_zero}.
+
 At unit allowance $h_n=3^n$ and $W_n=(3^n-1)/2$. Thus $A_E$ consists
 of the numbers with ternary digits $0,1$, and Theorem~\ref{thm:block}
 gives $D(A_E)=\Z$. At constant allowance $c\ge1$ the entire
@@ -438,9 +441,21 @@ $n=K$ to exclude every difference in $[s+1,s+K+1)$. Thus $D(A)$
 has no working window length.
 \end{proof}
 
-Theorem~\ref{thm:arbitrary} is checked in \code{Arbitrary.lean}.
-The uniform sparsity estimate in Proposition~\ref{prop:sparse} concerns
-the original two-copy construction. It is not assumed in this proof.
+\begin{corollary}[Sparsity without a growth assumption]
+If $D(A)$ has unbounded gaps, then $A$ has zero upper Banach density.
+In particular the counterexample above is uniformly sparse.
+\end{corollary}
+\begin{proof}
+Fix $m\ge1$. Take the first $2m$ disjoint translated tails from
+Theorem~\ref{thm:pack} with all widths zero. Let $R$ bound their cutoffs
+and $T$ their shifts. Of the $C$ points of $A$ in any window of length $H$,
+at most $R$ lie below $R$. Each remaining point has $2m$ images, all
+distinct across points and tails, in a window of length $H+T$. Thus
+$2mC\le H+T+2mR$, so $mC\le H$ for $H\ge T+2mR$.
+\end{proof}
+This recovers the positive upper Banach density test discussed
+in~\cite{report}. The proof uses no estimate on the number of copies
+in the extension step.
 
 \clearpage
 \head{Finite experiments and controls}\label{sec:experiments}
@@ -642,12 +657,13 @@ joins. The conclusion of \code{cross} locates witnesses in the two hulls.
 The argument here selects leaves of the trees. In the reverse direction
 of \code{packing\_iff}, Lean takes $i=K$, $j=K+1$ and identity widths.
 
-Two further results passed local Lean with the same three axioms.
+Four further results passed local Lean with the same three axioms.
 \code{Profiles.lean} proves \code{profile\_iff} for arbitrary prescribed
 widths, using a pairing function to repeat each distance.
 \code{Arbitrary.lean} proves \code{classification} for unrestricted $E$.
-Both lie outside the eleven compared statements. The density limit is
-an informal consequence of the checked finite inequality.
+\code{Density.lean} proves uniform density zero for the two-copy examples
+(\code{example\_zero}) and every set with nonsyndetic $D(A)$
+(\code{zero\_of\_unbounded}). All four lie outside the eleven compared statements.
 
 \subsection*{Reproduction}
 In the public repository~\cite{code}, run the following at its paper
@@ -656,6 +672,7 @@ revision with the pinned toolchain and Mathlib cache available.
 lake build Challenge Solution
 lake env lean Profiles.lean
 lake env lean Arbitrary.lean
+lake env lean Density.lean
 python3 experiments/check.py > /tmp/erdos332-results.json
 diff -u experiments/results.json /tmp/erdos332-results.json
 python3 experiments/spikes.py | diff -u experiments/spikes.json -
